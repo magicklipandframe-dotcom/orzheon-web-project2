@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Build Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Oryzheon</h2>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Store</a></li>
+        <li><a href="/build">Build</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>Build Website Gratis ⚡</h1>
+
+    <form method="POST" class="build-form">
+        <input type="text" name="name" placeholder="Nama Website" required>
+
+        <select name="type">
+            <option value="Blog">Blog</option>
+            <option value="Portfolio">Portfolio</option>
+            <option value="Shop">Online Shop</option>
+        </select>
+
+        <button type="submit">Build Sekarang</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>🚀 Build Result</h2>
+        <p><b>Nama:</b> {{ result.name }}</p>
+        <p><b>Tipe:</b> {{ result.type }}</p>
+        <p><b>IP Server:</b> {{ result.ip }}</p>
+        <p><b>Status:</b> {{ result.status }}</p>
+    </div>
+    {% endif %}
+
+</section>
+
+</body>
+</html>
